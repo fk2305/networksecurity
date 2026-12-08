@@ -35,7 +35,6 @@ class DataIngestion:
             collection_name=self.data_ingestion_config.collection_name
             self.mongo_client=pymongo.MongoClient(MONGO_DB_URL)
             collection=self.mongo_client[database_name][collection_name]
-            self.mongo_client = pymongo.MongoClient(MONGO_DB_URL)
 
             df=pd.DataFrame(list(collection.find()))
             if "_id" in df.columns.to_list():
