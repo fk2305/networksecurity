@@ -2,9 +2,10 @@ from networksecurity.components.data_validation import DataValidation
 
 from networksecurity.components.data_ingestion import DataIngestion
 from networksecurity.components.data_transformation import DataTransformation
+from networksecurity.components.model_trainer import ModelTrainer
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
-from networksecurity.entity.config_entity import DataIngestionConfig, TrainingPipelineConfig, DataValidationConfig,DataTransformationConfig
+from networksecurity.entity.config_entity import DataIngestionConfig, ModelTrainerConfig, TrainingPipelineConfig, DataValidationConfig,DataTransformationConfig
 import sys
 
 if __name__=='__main__':
@@ -28,6 +29,12 @@ if __name__=='__main__':
         data_transformation= DataTransformation(dataValidationArtifact, data_transformation_config)
         dataTransformationArtifact=data_transformation.initiate_data_transformation()
         print(dataTransformationArtifact)
+        logging.info("Data Transformation Completed")
+        logging.info("Initiate Model Training")
+        model_training_config = ModelTrainerConfig(trainingPipelineConfig)
+        model_training= ModelTrainer(model_training_config, dataTransformationArtifact)
+        modelTrainerArtifact=model_training.initiate_model_trainer()
+        print(modelTrainerArtifact)
         logging.info("Data Transformation Completed")
 
     except Exception as e:

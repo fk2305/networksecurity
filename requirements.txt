@@ -7,4 +7,5 @@ pymongo[srv]
 scikit-learn
 pyaml
 dill
+mlflow
 # -e .
