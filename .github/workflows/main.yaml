@@ -25,7 +25,6 @@ jobs:
       - name: Run unit tests
         run: echo "Running unit tests"
         
-
   build-and-push-ecr-image:
     name: Continuous Delivery
     needs: integration
